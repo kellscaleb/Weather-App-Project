@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Navigation Bar -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="app-title">Weather App</h1>
+        <div class="search-container">
+          <input
+            type="text"
+            id="city-input"
+            placeholder="Search for a city..."
+            aria-label="City name"
+          />
+          <button id="search-btn">Search</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Loading State -->
+      <div id="loading" class="loading hidden">Loading...</div>
+
+      <!-- Error Message Area -->
+      <div id="error" class="error hidden"></div>
+
+      <!-- Unit Toggle to switch between °C and °F -->
+      <div class="unit-toggle-container">
+        <button id="unit-toggle" class="unit-toggle">°C / °F</button>
+      </div>
+
+      <!-- Search History -->
+      <section id="search-history" class="search-history hidden">
+        <p class="history-label">Recent search:</p>
+        <!-- Searched Cities in buttons     -->
+        <div id="history-buttons" class="history-buttons"></div>
+      </section>
+
+      <!-- Hero Section: The Current Weather -->
+      <section id="current-weather" class="hero-section hidden">
+        <div class="weather-icon-container">
+          <div id="animated-icon" class="animated-icon"></div>
+        </div>
+        <h2 id="city-name" class="city-name"></h2>
+        <p id="country-name" class="country-name"></p>
+        <p id="temperature" class="temperature"></p>
+        <p id="weather-description" class="weather-description"></p>
+      </section>
+
+      <!-- Stats Row -->
+      <section id="stats-row" class="stats-row hidden">
+        <div class="stat-card">
+          <span class="stat-icon">💦</span>
+          <span class="stat-label">Humidity</span>
+          <span id="humidity" class="stat-value"></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🌪️</span>
+          <span class="stat-label">Wind Speed</span>
+          <span id="wind-speed" class="stat-value"></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">☀️</span>
+          <span class="stat-label">UV Index</span>
+          <span id="uv-index" class="stat-value">--</span>
+        </div>
+      </section>
+
+      <!-- 5-Day Forecast Section -->
+      <section id="forecast-section" class="forecast-section hidden">
+        <h3 class="forecast-title">5-Day Forecast</h3>
+        <div id="forecast-container" class="forecast-container"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
